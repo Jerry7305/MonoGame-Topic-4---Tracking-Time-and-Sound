@@ -47,7 +47,7 @@ namespace MonoGame_Topic_4___Tracking_Time_and_Sound
             exploded = false;
             seconds = 0;
 
-            _graphics.Ap7plyChanges();
+            _graphics.ApplyChanges();
 
             base.Initialize();
         }
