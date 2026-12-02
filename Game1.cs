@@ -66,7 +66,9 @@ namespace MonoGame_Topic_4___Tracking_Time_and_Sound
 
         protected override void Update(GameTime gameTime)
         {
-           // this.Window.Title = mouseState.Position.ToString();
+            // this.Window.Title = mouseState.Position.ToString();
+
+            seconds += (float)gameTime.ElapsedGameTime.TotalSeconds;
 
             mouseState = Mouse.GetState();
             if (mouseState.LeftButton == ButtonState.Pressed && resetRect.Contains(mouseState.Position));
