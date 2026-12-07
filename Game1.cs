@@ -49,7 +49,7 @@ namespace MonoGame_Topic_4___Tracking_Time_and_Sound
             bombRect = new Rectangle(50, 50, 700, 400);
             resetRect = new Rectangle(253, 132, 10, 17);
             explosionRect = new Rectangle(50, 50, 700, 400);
-          //  pliersRect = new Rectangle(100, 100, 50, 50);
+            pliersRect = new Rectangle(0, 0, 175, 165);
 
             exploded = false;
             detonation = false;
@@ -78,6 +78,7 @@ namespace MonoGame_Topic_4___Tracking_Time_and_Sound
         {
             // this.Window.Title = mouseState.Position.ToString();
 
+            pliersRect.Location = mouseState.Position;
 
             mouseState = Mouse.GetState();
             if (mouseState.LeftButton == ButtonState.Pressed && resetRect.Contains(mouseState.Position))
