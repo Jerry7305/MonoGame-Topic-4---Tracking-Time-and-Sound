@@ -19,6 +19,7 @@ namespace MonoGame_Topic_4___Tracking_Time_and_Sound
         Rectangle bombRect;
         SoundEffect explosion;
         SoundEffectInstance explosionInstance;
+        Rectangle greenWire;
 
         Rectangle window;
 
@@ -44,12 +45,12 @@ namespace MonoGame_Topic_4___Tracking_Time_and_Sound
             window = new Rectangle(0, 0, 800, 500);
             _graphics.PreferredBackBufferWidth = window.Width;
             _graphics.PreferredBackBufferHeight = window.Height;
-          //  this.Window.Title = mouseState.Position.ToString();
-
+            
             bombRect = new Rectangle(50, 50, 700, 400);
             resetRect = new Rectangle(253, 132, 10, 17);
             explosionRect = new Rectangle(50, 50, 700, 400);
             pliersRect = new Rectangle(0, 0, 175, 165);
+        //    greenWire = new Rectangle(547, 168, , );
 
             exploded = false;
             detonation = false;
@@ -76,7 +77,7 @@ namespace MonoGame_Topic_4___Tracking_Time_and_Sound
 
         protected override void Update(GameTime gameTime)
         {
-            // this.Window.Title = mouseState.Position.ToString();
+             this.Window.Title = mouseState.Position.ToString();
 
             pliersRect.Location = mouseState.Position;
 
@@ -84,6 +85,14 @@ namespace MonoGame_Topic_4___Tracking_Time_and_Sound
             if (mouseState.LeftButton == ButtonState.Pressed && resetRect.Contains(mouseState.Position))
             {
                 seconds = 0;
+            }
+
+            if (mouseState.LeftButton == ButtonState.Pressed && greenWire.Contains(mouseState.Position))
+            {
+                seconds = 0;
+                explosionInstance.Play();
+                exploded = true;
+                detonation = true;
             }
 
             seconds += (float)gameTime.ElapsedGameTime.TotalSeconds;
